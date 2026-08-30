@@ -1,7 +1,10 @@
 /* ============================================================
    i18n ES/EN — portafolio Jordán Villón
    Intercambia nodos de texto usando un diccionario ES→EN (y su
-   reverso EN→ES generado). El idioma se persiste en localStorage.
+   reverso EN→ES generado). La página SIEMPRE abre en inglés:
+   el idioma inicial no se detecta del navegador ni se restaura
+   de localStorage; el conmutador ES/EN sigue funcionando durante
+   la visita.
    ============================================================ */
 (function () {
   'use strict';
@@ -36,7 +39,7 @@
     "Predicción de valorización inmobiliaria para Quito y Guayaquil con intervalos calibrados y explicabilidad SHAP.": "Real estate valorization forecasting for Quito and Guayaquil with calibrated intervals and SHAP explainability.",
     "Predicción de brotes con Deep Learning + agente RL que recomienda acciones de bioseguridad óptimas.": "Outbreak prediction with Deep Learning + an RL agent recommending optimal biosafety actions.",
     "Detección de enfermedades del banano en 5 s por imagen con transfer learning y exportación a edge.": "Banana disease detection in 5 s per image with transfer learning and edge export.",
-    "Ver los 10 proyectos →": "View all 10 projects →",
+    "Ver los 16 proyectos →": "View all 16 projects →",
     "Cobertura": "Coverage",
     "Latencia": "Latency",
     "Alerta": "Alert",
@@ -99,7 +102,7 @@
     "© 2026 Jordán Villón · Imágenes: capturas reales de los sistemas en producción y fotos de Wikimedia Commons (licencias libres).": "© 2026 Jordán Villón · Images: real screenshots from production systems and Wikimedia Commons photos (free licenses).",
 
     /* ---------- Página Proyectos ---------- */
-    "Los 10 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza.": "The 10 repositories in this portfolio, ordered by business impact. Each with a senior-level README: methodology, architecture, results and governance.",
+    "Los 16 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza.": "The 16 repositories in this portfolio, ordered by business impact. Each with a senior-level README: methodology, architecture, results and governance.",
     "Valorización inmobiliaria Quito/Guayaquil con intervalos calibrados y SHAP.": "Quito/Guayaquil real estate valorization with calibrated intervals and SHAP.",
     "Brotes en piscinas con DL+RL y simulador económico.": "Pond outbreaks with DL+RL and an economic simulator.",
     "Detección de enfermedades del banano por visión por computador.": "Banana disease detection with computer vision.",
@@ -186,7 +189,7 @@
     "Componentes": "Components",
     "4 ponderados": "4 weighted",
     "y documentados": "and documented",
-    "Explorar los 10 proyectos →": "Explore all 10 projects →",
+    "Explorar los 16 proyectos →": "Explore all 16 projects →",
 
     /* ---------- Publicaciones ---------- */
     "Working papers, charlas y publicaciones técnicas. Los marcados como «en preparación» se actualizarán con enlaces y fechas reales.": "Working papers, talks and technical publications. Those marked «in preparation» will be updated with real links and dates.",
@@ -214,7 +217,35 @@
     "04 · Índices compuestos + Civic Tech": "04 · Composite indices + Civic Tech",
     "Benchmarking de procesamiento de datos: Pandas vs. Polars vs. data.table": "Data processing benchmarking: Pandas vs. Polars vs. data.table",
     "Índice de Profesionalización Electoral — metodología y resultados (Ecuador 2026)": "Electoral Professionalization Index — methodology and results (Ecuador 2026)",
-    "Simulador": "Simulator"
+    "Simulador": "Simulator",
+
+    /* ---------- Proyectos nuevos (tarjetas 11–16) ---------- */
+    "Monitor de Cotas de Embalses": "Reservoir Level Monitor",
+    "Monitoreo automatizado y verificable de las cotas de la cascada del Paute frente a comunicados oficiales, con datos diarios versionados.": "Automated, verifiable monitoring of Paute-cascade reservoir levels against official communications, with versioned daily data.",
+    "Embalses": "Reservoirs",
+    "Recolección": "Collection",
+    "diaria": "daily",
+    "Riesgo Sísmico Ecuador": "Seismic Risk Ecuador",
+    "Índice de peligro por cantón (1983–2026) con pronóstico de réplicas (Omori-Utsu) validado en la secuencia de Pedernales M7.8.": "Hazard-by-canton index (1983–2026) with aftershock-rate forecasting validated on the Pedernales M7.8 sequence.",
+    "Período": "Period",
+    "Validación": "Validation",
+    "fuera de muestra": "out-of-sample",
+    "Empleo & Homicidios": "Employment & Homicides",
+    "Panel provincial que vincula desempleo y criminalidad letal (2018–2026) con microdatos oficiales — asociación rigurosa, no causal.": "Provincial panel linking unemployment and lethal crime (2018–2026) from official microdata — rigorous, non-causal association.",
+    "Provincias": "Provinces",
+    "Evals de Agente Causal (RD)": "Causal Agent Evals (RD)",
+    "Arnés de evaluación para un agente de inferencia causal: fidelidad numérica determinista, honestidad metodológica y consistencia.": "Evaluation harness for a causal-inference agent: deterministic numeric fidelity, methodological honesty, and consistency metrics.",
+    "Métricas": "Metrics",
+    "Verificación": "Verification",
+    "texto ↔ tool": "text ↔ tool",
+    "Agente Conversacional": "Conversational Agent",
+    "Chatbot bilingüe desplegado con puerta de confianza del 80% y bitácora de errores que alimenta el reentrenamiento.": "Deployed bilingual chatbot with an 80% confidence gate and a mistakes backlog that feeds retraining.",
+    "Intenciones": "Intents",
+    "Puerta": "Gate",
+    "Plantilla ML System Design": "ML System Design Template",
+    "Plantilla de repo ML lista para producción: tipado estricto, testing, linting y validación de drift con PSI de serie.": "Production-grade ML repo template: strict typing, testing, linting, and PSI drift validation out of the box.",
+    "Módulos": "Modules",
+    "Puertas de calidad": "Quality gates"
   };
 
   /* Atributos: placeholders y aria-labels */
@@ -253,7 +284,7 @@
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
   function currentLang() {
-    try { return localStorage.getItem('lang') || 'es'; } catch (e) { return 'es'; }
+    return 'en'; // la página inicial siempre abre en inglés
   }
 
   function applyTextNodes(dict) {

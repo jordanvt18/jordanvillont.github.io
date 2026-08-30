@@ -153,6 +153,6 @@ permalink: /case-studies/
 
 <div class="section" style="padding-top: 0;">
   <div class="container">
-    <p><a class="btn btn-ghost" href="{{ site.baseurl }}/projects/">Explorar los 10 proyectos →</a> &nbsp; <a class="btn btn-primary" href="{{ site.baseurl }}/publications/">Ver publicaciones →</a></p>
+    <p><a class="btn btn-ghost" href="{{ site.baseurl }}/projects/">Explorar los 16 proyectos →</a> &nbsp; <a class="btn btn-primary" href="{{ site.baseurl }}/publications/">Ver publicaciones →</a></p>
   </div>
 </div>

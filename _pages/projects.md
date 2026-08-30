@@ -2,7 +2,7 @@
 layout: figma-page
 title: "Proyectos"
 eyebrow: "Portfolio"
-sub: "Los 10 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza."
+sub: "Los 16 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza."
 permalink: /projects/
 ---
 
@@ -86,6 +86,60 @@ permalink: /projects/
       <h3>Ecuador Crime Analysis</h3>
       <p>Analítica espacial y temporal de criminalidad con 43,976 registros oficiales.</p>
       <div class="metrics"><span>Registros<b>43,976</b></span><span>Índices<b>3</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">COTAS</div></div>
+    <div class="body">
+      <div class="tags"><i>CRISP-DM</i><i>Daily ETL</i><i>GitHub Pages</i></div>
+      <h3>Monitor de Cotas de Embalses</h3>
+      <p>Monitoreo automatizado y verificable de las cotas de la cascada del Paute frente a comunicados oficiales, con datos diarios versionados.</p>
+      <div class="metrics"><span>Embalses<b>3</b></span><span>Recolección<b>diaria</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">SISMO</div></div>
+    <div class="body">
+      <div class="tags"><i>CRISP-DM</i><i>Omori-Utsu</i><i>Spatial index</i></div>
+      <h3>Riesgo Sísmico Ecuador</h3>
+      <p>Índice de peligro por cantón (1983–2026) con pronóstico de réplicas (Omori-Utsu) validado en la secuencia de Pedernales M7.8.</p>
+      <div class="metrics"><span>Período<b>1983–2026</b></span><span>Validación<b>fuera de muestra</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">EMPLEO</div></div>
+    <div class="body">
+      <div class="tags"><i>CRISP-DM</i><i>ENEMDU</i><i>Panel</i></div>
+      <h3>Empleo &amp; Homicidios</h3>
+      <p>Panel provincial que vincula desempleo y criminalidad letal (2018–2026) con microdatos oficiales — asociación rigurosa, no causal.</p>
+      <div class="metrics"><span>Provincias<b>24</b></span><span>Período<b>2018–2026</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">RD·EVALS</div></div>
+    <div class="body">
+      <div class="tags"><i>DeepEval</i><i>LangGraph</i><i>Langfuse</i><i>Sharp RD</i></div>
+      <h3>Evals de Agente Causal (RD)</h3>
+      <p>Arnés de evaluación para un agente de inferencia causal: fidelidad numérica determinista, honestidad metodológica y consistencia.</p>
+      <div class="metrics"><span>Métricas<b>4</b></span><span>Verificación<b>texto ↔ tool</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">CHATBOT</div></div>
+    <div class="body">
+      <div class="tags"><i>Python</i><i>Streamlit</i><i>Live demo</i></div>
+      <h3>Agente Conversacional</h3>
+      <p>Chatbot bilingüe desplegado con puerta de confianza del 80% y bitácora de errores que alimenta el reentrenamiento.</p>
+      <div class="metrics"><span>Intenciones<b>4</b></span><span>Puerta<b>80%</b></span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="cover"><div class="cov">ML·SD</div></div>
+    <div class="body">
+      <div class="tags"><i>Mypy strict</i><i>Ruff</i><i>Pytest</i></div>
+      <h3>Plantilla ML System Design</h3>
+      <p>Plantilla de repo ML lista para producción: tipado estricto, testing, linting y validación de drift con PSI de serie.</p>
+      <div class="metrics"><span>Módulos<b>3</b></span><span>Puertas de calidad<b>4</b></span></div>
     </div>
   </article>
   <article class="proj">

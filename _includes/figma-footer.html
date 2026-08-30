@@ -11,6 +11,7 @@
   </div>
 </footer>
 <script src="{{ site.baseurl }}/assets/js/i18n.js" defer></script>
+<script src="{{ site.baseurl }}/assets/js/contact-config.js"></script>
 <script>
   (function () {
     'use strict';
@@ -105,6 +106,35 @@
       return 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
     }
 
+    /* ---------- Supabase: guarda cada mensaje en contact_messages ---------- */
+    function sbCfg() { return window.CONTACT_SUPABASE || {}; }
+    function sbConfigured() {
+      var c = sbCfg();
+      return Boolean(c.supabaseUrl && c.supabaseAnonKey &&
+        !/YOUR_SUPABASE/i.test(c.supabaseUrl) && !/YOUR_SUPABASE/i.test(c.supabaseAnonKey));
+    }
+    function loadSb(cb) {
+      if (window.supabase && typeof window.supabase.createClient === 'function') { cb(null, window.supabase); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.onload = function () { cb(null, window.supabase); };
+      s.onerror = function () { cb(new Error('SDK')); };
+      document.head.appendChild(s);
+    }
+    function sendSupabase(d, ok, fail) {
+      loadSb(function (err, sb) {
+        if (err || !sb || typeof sb.createClient !== 'function') { fail(); return; }
+        var c = sbCfg();
+        try {
+          sb.createClient(c.supabaseUrl, c.supabaseAnonKey)
+            .from(c.table || 'contact_messages')
+            .insert([{ name: d.nombre, email: d.email, role: d.rol, message: d.mensaje, source: 'portfolio' }])
+            .then(function (res) { if (res.error) throw res.error; ok(); })
+            .catch(fail);
+        } catch (e2) { fail(); }
+      });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
@@ -124,40 +154,56 @@
       btn.textContent = STR[L()].sending;
       setNote('muted', STR[L()].noteSending);
 
-      fetch('https://formsubmit.co/ajax/' + EMAIL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Contacto desde portafolio — ' + d.nombre,
-          _template: 'table',
-          _captcha: 'false',
-          _replyto: d.email,
-          Nombre: d.nombre,
-          Email: d.email,
-          'Interés': d.rol,
-          Mensaje: d.mensaje
+      function finish() {
+        btn.disabled = false;
+        btn.innerHTML = original;
+      }
+
+      // Ruta principal: guardar el registro en Supabase (si está configurado).
+      // Respaldo automático: formsubmit.co (entrega por correo). Último recurso: mailto.
+      function viaFormsubmit() {
+        fetch('https://formsubmit.co/ajax/' + EMAIL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: 'Contacto desde portafolio — ' + d.nombre,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: d.email,
+            Nombre: d.nombre,
+            Email: d.email,
+            'Interés': d.rol,
+            Mensaje: d.mensaje
+          })
         })
-      })
-        .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(function (j) {
-          if (j && j.success === false) throw new Error(j.message || 'rechazado');
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (j) {
+            if (j && j.success === false) throw new Error(j.message || 'rechazado');
+            form.reset();
+            setNote('ok', STR[L()].sent.replace('{email}', esc(d.email)));
+          })
+          .catch(function () {
+            var t = STR[L()];
+            setNote('err',
+              t.errHead +
+              '<a href="' + mailtoHref(d) + '">' + t.errLink + '</a> ' +
+              t.errTail + '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+          })
+          .finally(finish);
+      }
+
+      if (sbConfigured()) {
+        sendSupabase(d, function () {
           form.reset();
           setNote('ok', STR[L()].sent.replace('{email}', esc(d.email)));
-        })
-        .catch(function () {
-          var t = STR[L()];
-          setNote('err',
-            t.errHead +
-            '<a href="' + mailtoHref(d) + '">' + t.errLink + '</a> ' +
-            t.errTail + '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
-        })
-        .finally(function () {
-          btn.disabled = false;
-          btn.innerHTML = original;
-        });
+          finish();
+        }, viaFormsubmit);
+      } else {
+        viaFormsubmit();
+      }
     });
   })();
 </script>
