@@ -1,15 +1,62 @@
 /* ============================================================
    i18n ES/EN — portafolio JORDAN VILLON
    Intercambia nodos de texto usando un diccionario ES→EN (y su
-   reverso EN→ES generado). La página SIEMPRE abre en inglés:
-   el idioma inicial no se detecta del navegador ni se restaura
-   de localStorage; el conmutador ES/EN sigue funcionando durante
-   la visita.
+   reverso EN→ES generado). La primera visita abre en inglés.
+   El idioma elegido se mantiene durante la navegación de la sesión.
    ============================================================ */
 (function () {
   'use strict';
 
   var MAP = {
+    "7–14 días": "7–14 days",
+    /* ---------- Portfolio navigation and featured work ---------- */
+    "Data Scientist & Economist · Ecuador · Remoto": "Data Scientist & Economist · Ecuador · Remote",
+    "Diseño sistemas de datos e IA para convertir problemas complejos en decisiones medibles. Mi trabajo conecta econometría causal, machine learning e ingeniería con retos de negocio e interés público.": "I design data and AI systems that turn complex problems into measurable decisions. My work connects causal econometrics, machine learning and engineering with business and public-interest challenges.",
+    "Explorar proyectos →": "Explore projects →",
+    "Explorar datos públicos →": "Explore public data →",
+    "Ver el caso →": "Read the case study →",
+    "proyectos documentados": "documented projects",
+    "cobertura de intervalos calibrados (Radar)": "calibrated interval coverage (Radar)",
+    "anticipación de alertas (modelo acuícola)": "warning lead time (aquaculture model)",
+    "Tres proyectos con métodos, resultados documentados y código para explorar.": "Three projects with methods, documented results and code to explore.",
+    "Costo simulado": "Simulated cost",
+    "Ver caso →": "Read case study →",
+    "¿Qué tan confiable es un agente de IA?": "How reliable is an AI agent?",
+    "Commercial Causal Evals evalúa si un agente responde preguntas comerciales con cifras fieles a sus herramientas, supuestos estadísticos transparentes y resultados consistentes.": "Commercial Causal Evals tests whether an agent answers business questions with figures faithful to its tools, transparent statistical assumptions and consistent results.",
+    "Explorar evaluación →": "Explore the evaluation →",
+    "Ver proyecto →": "View project →",
+    "métricas de evaluación": "evaluation metrics",
+    "Fidelidad numérica": "Numerical fidelity",
+    "Honestidad metodológica": "Methodological honesty",
+    "Consistencia ante paráfrasis": "Consistency across paraphrases",
+    "Aclaración de datos faltantes": "Clarification of missing information",
+    "Datos que puedes explorar": "Data you can explore",
+    "Visualizaciones públicas para comprender problemas de energía, empleo, criminalidad y riesgo territorial desde fuentes oficiales.": "Public visualizations to understand energy, employment, crime and territorial risk using official sources.",
+    "Consulta la evolución de los niveles oficiales de Mazar, Amaluza y Sopladora.": "Track official water levels at Mazar, Amaluza and Sopladora reservoirs.",
+    "Explora tendencias provinciales del mercado laboral y la criminalidad letal en Ecuador.": "Explore provincial labor-market and homicide trends in Ecuador.",
+    "Explora el peligro y la exposición territorial, junto con el análisis estadístico de réplicas.": "Explore territorial seismic hazard and exposure, alongside statistical analysis of aftershocks.",
+    "Abrir dashboard ↗": "Open dashboard ↗",
+    "Econometría": "Econometrics",
+    "Seis áreas donde conecto experiencia técnica y liderazgo.": "Six areas where I connect technical expertise and leadership.",
+    "¿Colaboramos en datos e IA?": "Let's collaborate on data and AI",
+    "Liderazgo técnico · Data Science senior · Investigación aplicada · Colaboración": "Technical leadership · Senior data science · Applied research · Collaboration",
+    "Hablemos de tu próximo proyecto": "Let's discuss your next project",
+    "Cuéntame sobre tu proyecto, equipo o desafío de investigación. Podemos explorar cómo los datos pueden ayudar.": "Tell me about your project, team or research challenge. We can explore how data can help.",
+    "Explora 16 proyectos por área. Cada tarjeta enlaza al código, y los proyectos con una interfaz pública incluyen acceso directo.": "Explore 16 projects by area. Every card links to the code, and projects with a public interface include direct access.",
+    "Todos": "All projects",
+    "IA aplicada": "Applied AI",
+    "Datos y sociedad": "Data & society",
+    "Ingeniería": "Engineering",
+    "Prototipo de índice electoral reproducible con datos de demostración identificados.": "Reproducible electoral-index prototype with labeled demonstration data.",
+    "Índice de peligro y exposición por cantón (1983–2026) y estimación estadística de tasas de réplicas mediante Omori-Utsu.": "Hazard and exposure index by canton (1983–2026), with statistical aftershock-rate estimation using Omori-Utsu.",
+    "Agente conversacional bilingüe con umbral de confianza del 80% y registro de errores para mejorar el modelo.": "Bilingual conversational agent with an 80% confidence threshold and an error log to improve the model.",
+    "Cuatro proyectos con problema, metodología, resultados documentados y acceso al código.": "Four projects covering the problem, methodology, documented results and access to the code.",
+    "ROI proyectado de inspección": "Projected inspection ROI",
+    "Reducción proyectada de pesticidas": "Projected pesticide reduction",
+    "(escenario anual simulado)": "(simulated annual scenario)",
+    "Predicciones sobre imágenes reales del dataset": "Predictions on real dataset images",
+    "Portafolio de JORDAN VILLON": "JORDAN VILLON portfolio",
+
     /* ---------- Nav ---------- */
     "Inicio": "Home",
     "Casos de estudio": "Case studies",
@@ -99,7 +146,7 @@
     "Enviar mensaje": "Send message",
 
     /* ---------- Footer ---------- */
-    "© 2026 JORDAN VILLON · Imágenes: capturas reales de los sistemas en producción y fotos de Wikimedia Commons (licencias libres).": "© 2026 JORDAN VILLON · Images: real screenshots from production systems and Wikimedia Commons photos (free licenses).",
+    "Imágenes y gráficos de los proyectos, y fotos de Wikimedia Commons (licencias libres).": "Project images and charts, and Wikimedia Commons photos (free licenses).",
 
     /* ---------- Página Proyectos ---------- */
     "Los 16 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza.": "The 16 repositories in this portfolio, ordered by business impact. Each with a senior-level README: methodology, architecture, results and governance.",
@@ -257,7 +304,14 @@
     },
     "aria-label": {
       "Menú": "Menu",
-      "Idioma / Language": "Language / Idioma"
+      "Idioma / Language": "Language / Idioma",
+      "Filtrar proyectos": "Filter projects",
+      "Portafolio de JORDAN VILLON": "JORDAN VILLON portfolio"
+    },
+    "alt": {
+      "Serie de niveles y umbrales operativos del embalse Mazar": "Water levels and operating thresholds at Mazar reservoir",
+      "Mapa provincial de homicidios en Ecuador": "Map of homicides by province in Ecuador",
+      "Mapa de riesgo sísmico de Ecuador por cantón": "Seismic risk map of Ecuador by canton"
     },
     "title": {
       "Copiar dirección de correo": "Copy email address"
@@ -284,7 +338,11 @@
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
   function currentLang() {
-    return 'en'; // la página inicial siempre abre en inglés
+    try {
+      var saved = sessionStorage.getItem('portfolio-language');
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch (e) {}
+    return 'en';
   }
 
   function applyTextNodes(dict) {
@@ -339,7 +397,7 @@
   }
 
   function setLang(lang) {
-    try { localStorage.setItem('lang', lang); } catch (e) {}
+    try { sessionStorage.setItem('portfolio-language', lang); } catch (e) {}
     apply(lang);
   }
 
