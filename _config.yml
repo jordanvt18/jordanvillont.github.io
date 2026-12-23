@@ -1,14 +1,14 @@
 # =====================================================================
-# Jordán Villón — Principal Data Scientist · Portafolio profesional
+# JORDAN VILLON — Principal Data Scientist · Portafolio profesional
 # Jekyll + Minimal Mistakes (gem). Docs: https://mmistakes.github.io/minimal-mistakes/docs/configuration/
 # =====================================================================
 
 # --- Site ---
 locale: "es"
-title: "Jordán Villón · Principal Data Scientist"
-name: "Jordán Villón"
+title: "JORDAN VILLON · Principal Data Scientist"
+name: "JORDAN VILLON"
 description: >-
-  Portafolio profesional de Jordán Villón, Principal Data Scientist: econometría causal,
+  Portafolio profesional de JORDAN VILLON, Principal Data Scientist: econometría causal,
   aprendizaje por refuerzo y sistemas de ML escalables aplicados a decisiones de negocio.
 url: "https://jordanvt18.github.io"
 baseurl: "/jordanvillont.github.io"
@@ -17,7 +17,7 @@ logo: "/assets/images/avatar.svg"
 
 # --- Author ---
 author:
-  name: "Jordán Villón"
+  name: "JORDAN VILLON"
   avatar: "/assets/images/avatar.svg"
   bio: "Principal Data Scientist · Econometría causal · Reinforcement Learning · ML Systems"
   location: "Ecuador"
