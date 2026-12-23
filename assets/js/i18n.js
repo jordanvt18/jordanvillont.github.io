@@ -1,5 +1,5 @@
 /* ============================================================
-   i18n ES/EN — portafolio Jordán Villón
+   i18n ES/EN — portafolio JORDAN VILLON
    Intercambia nodos de texto usando un diccionario ES→EN (y su
    reverso EN→ES generado). La página SIEMPRE abre en inglés:
    el idioma inicial no se detecta del navegador ni se restaura
@@ -99,7 +99,7 @@
     "Enviar mensaje": "Send message",
 
     /* ---------- Footer ---------- */
-    "© 2026 Jordán Villón · Imágenes: capturas reales de los sistemas en producción y fotos de Wikimedia Commons (licencias libres).": "© 2026 Jordán Villón · Images: real screenshots from production systems and Wikimedia Commons photos (free licenses).",
+    "© 2026 JORDAN VILLON · Imágenes: capturas reales de los sistemas en producción y fotos de Wikimedia Commons (licencias libres).": "© 2026 JORDAN VILLON · Images: real screenshots from production systems and Wikimedia Commons photos (free licenses).",
 
     /* ---------- Página Proyectos ---------- */
     "Los 16 repositorios que componen el portafolio, ordenados por impacto de negocio. Cada uno con README a nivel senior: metodología, arquitectura, resultados y gobernanza.": "The 16 repositories in this portfolio, ordered by business impact. Each with a senior-level README: methodology, architecture, results and governance.",
@@ -266,13 +266,13 @@
 
   /* Títulos por página y meta description */
   var TITLES = {
-    "Casos de estudio · Jordán Villón · Principal Data Scientist": "Case studies · Jordán Villón · Principal Data Scientist",
-    "Proyectos · Jordán Villón · Principal Data Scientist": "Projects · Jordán Villón · Principal Data Scientist",
-    "Publicaciones & Talks · Jordán Villón · Principal Data Scientist": "Publications & Talks · Jordán Villón · Principal Data Scientist"
+    "Casos de estudio · JORDAN VILLON · Principal Data Scientist": "Case studies · JORDAN VILLON · Principal Data Scientist",
+    "Proyectos · JORDAN VILLON · Principal Data Scientist": "Projects · JORDAN VILLON · Principal Data Scientist",
+    "Publicaciones & Talks · JORDAN VILLON · Principal Data Scientist": "Publications & Talks · JORDAN VILLON · Principal Data Scientist"
   };
   var DESC = {
-    es: "Portafolio profesional de Jordán Villón, Principal Data Scientist: econometría causal, aprendizaje por refuerzo y sistemas de ML escalables aplicados a decisiones de negocio.",
-    en: "Professional portfolio of Jordán Villón, Principal Data Scientist: causal econometrics, reinforcement learning and scalable ML systems applied to business decisions."
+    es: "Portafolio profesional de JORDAN VILLON, Principal Data Scientist: econometría causal, aprendizaje por refuerzo y sistemas de ML escalables aplicados a decisiones de negocio.",
+    en: "Professional portfolio of JORDAN VILLON, Principal Data Scientist: causal econometrics, reinforcement learning and scalable ML systems applied to business decisions."
   };
 
   /* Mapa inverso EN→ES */
