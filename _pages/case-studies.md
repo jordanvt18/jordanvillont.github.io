@@ -2,12 +2,12 @@
 layout: figma-page
 title: "Casos de estudio"
 eyebrow: "Case studies"
-sub: "Cuatro proyectos donde el rigor metodológico se traduce en impacto de negocio medible: problema → método → resultados con KPIs → código."
+sub: "Cuatro proyectos con problema, metodología, resultados documentados y acceso al código."
 permalink: /case-studies/
 ---
 
 <!-- ============ RADAR ============ -->
-<section class="cs">
+<section class="cs" id="radar">
   <div class="cs-media">
     <img src="{{ site.baseurl }}/assets/images/projects/radar-dashboard.jpg" alt="Dashboard del Radar de Valorización Urbana: mapa Leaflet con predicciones" loading="lazy" />
   </div>
@@ -37,7 +37,7 @@ permalink: /case-studies/
 </section>
 
 <!-- ============ BIOSEGURIDAD ============ -->
-<section class="cs flip">
+<section class="cs flip" id="biosecurity">
   <div class="cs-media">
     <img src="{{ site.baseurl }}/assets/images/projects/bioseguridad-dashboard.jpg" alt="Dashboard operativo de bioseguridad camarón: alertas y acciones del agente RL" loading="lazy" />
   </div>
@@ -58,7 +58,7 @@ permalink: /case-studies/
       <tr><th>KPI</th><th>Valor</th></tr>
       <tr><td>Lead time de alerta</td><td><b>7–14 días</b></td></tr>
       <tr><td>Reducción de costo de bioseguridad</td><td><b>−22%</b> (política RL vs. reactiva)</td></tr>
-      <tr><td>Pérdidas evitadas</td><td><b>~$1.2M</b> (escenario anual)</td></tr>
+      <tr><td>Pérdidas evitadas</td><td><b>~$1.2M</b> (escenario anual simulado)</td></tr>
       <tr><td>Precisión de brotes</td><td><b>F1 ~0.85</b> (out-of-time)</td></tr>
     </table>
     <div class="pills"><i>PyTorch</i><i>Stable Baselines3</i><i>FastAPI</i><i>Redis</i><i>Docker</i></div>
@@ -67,7 +67,7 @@ permalink: /case-studies/
 </section>
 
 <!-- ============ BANANO ============ -->
-<section class="cs">
+<section class="cs" id="banana">
   <div class="cs-media">
     <img src="{{ site.baseurl }}/assets/images/projects/banana-plantation.jpg" alt="Plantación real de banano" loading="lazy" />
   </div>
@@ -87,8 +87,8 @@ permalink: /case-studies/
     <table class="rtable">
       <tr><th>KPI</th><th>Valor</th></tr>
       <tr><td>Tiempo de inferencia</td><td><b>5 s/imagen</b></td></tr>
-      <tr><td>ROI de inspección</td><td><b>+150%</b></td></tr>
-      <tr><td>Uso de pesticidas</td><td><b>−25%</b></td></tr>
+      <tr><td>ROI proyectado de inspección</td><td><b>+150%</b></td></tr>
+      <tr><td>Reducción proyectada de pesticidas</td><td><b>−25%</b></td></tr>
       <tr><td>Validación</td><td><b>5-fold CV</b> · 24/24 tests</td></tr>
     </table>
     <div class="pills"><i>PyTorch</i><i>ResNet18</i><i>ONNX</i><i>Docker</i></div>
@@ -99,7 +99,7 @@ permalink: /case-studies/
 <!-- LO QUE DETECTA -->
 <section class="section section-alt" style="margin-bottom: 56px;">
   <div class="container">
-    <div class="eyebrow">En campo real · lo que el modelo detecta</div>
+    <div class="eyebrow">Predicciones sobre imágenes reales del dataset</div>
     <h2>Predicciones reales del modelo sobre hojas de banano</h2>
     <p class="section-lead">
       Imágenes reales del dataset BananaLSD procesadas por el sistema entrenado — clase predicha
@@ -120,7 +120,7 @@ permalink: /case-studies/
 </section>
 
 <!-- ============ TRANSPARENCIA ============ -->
-<section class="cs flip" style="padding-top: 0;">
+<section class="cs flip" id="transparency" style="padding-top: 0;">
   <div class="cs-media">
     <div style="position: relative;">
       <img src="{{ site.baseurl }}/assets/images/projects/transparencia-dashboard.jpg" alt="Comparador del Índice de Transparencia Municipal en producción" loading="lazy" />
