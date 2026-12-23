@@ -310,7 +310,8 @@
     },
     "alt": {
       "Serie de niveles y umbrales operativos del embalse Mazar": "Water levels and operating thresholds at Mazar reservoir",
-      "Mapa provincial de homicidios en Ecuador": "Map of homicides by province in Ecuador",
+      "Dispersión de subempleo y homicidios por provincia de Ecuador": "Scatter plot of underemployment and homicides by province in Ecuador",
+      "Predicción del modelo en una hoja de banano con enfermedad Cordana": "Model prediction on a banana leaf with Cordana disease",
       "Mapa de riesgo sísmico de Ecuador por cantón": "Seismic risk map of Ecuador by canton"
     },
     "title": {
